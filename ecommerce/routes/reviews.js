@@ -12,4 +12,7 @@ router.get("/retrieve/all", verifyToken, reviewController.getReviews);
 // Update a review
 router.put("/update/:id", verifyToken, reviewController.updateReview);
 
+// Delete a review
+router.delete("/delete/:id", verifyToken, reviewController.deleteReview);
+
 module.exports = router;

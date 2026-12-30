@@ -55,4 +55,40 @@ const getReviews = async (req, res) => {
     }
 };
 
-module.exports = { createReview, getReviews };
+// Update the logged-in member's review
+const updateReview = async (req, res) => {
+    try {
+        const memberId = req.user.id;
+        const { id } = req.params;
+        const { rating, reviewText } = req.body;
+
+        await reviewModel.updateReview(
+            id,
+            memberId,
+            rating,
+            reviewText
+        );
+
+        res.json({
+            success: true,
+            message: "Review updated successfully."
+        });
+
+    } catch (err) {
+        console.error(err);
+
+        if (err.code === "P0001") {
+            return res.status(400).json({
+                success: false,
+                message: err.message
+            });
+        }
+
+        res.status(500).json({
+            success: false,
+            message: "Server error."
+        });
+    }
+};
+
+module.exports = { createReview, getReviews, updateReview };

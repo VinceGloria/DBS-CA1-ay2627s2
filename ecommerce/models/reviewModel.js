@@ -1,6 +1,6 @@
 const { query } = require("../config/database");
 
-// Create a review using the stored procedure
+// Create a review
 const createReview = async (memberId, productId, rating, reviewText) => {
     await query(
         "CALL public.create_review($1, $2, $3, $4)",
@@ -8,7 +8,7 @@ const createReview = async (memberId, productId, rating, reviewText) => {
     );
 };
 
-// Retrieve all reviews belonging to the member
+// Retrieve the member's reviews
 const getReviews = async (memberId) => {
     const result = await query(
         "SELECT * FROM public.get_reviews($1)",
@@ -18,4 +18,12 @@ const getReviews = async (memberId) => {
     return result.rows;
 };
 
-module.exports = { createReview, getReviews };
+// Update a review
+const updateReview = async (reviewId, memberId, rating, reviewText) => {
+    await query(
+        "CALL public.update_review($1, $2, $3, $4)",
+        [reviewId, memberId, rating, reviewText]
+    );
+};
+
+module.exports = { createReview, getReviews, updateReview };

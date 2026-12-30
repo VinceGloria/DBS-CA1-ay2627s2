@@ -9,4 +9,7 @@ router.post("/create", verifyToken, reviewController.createReview);
 // Retrieve the member's reviews
 router.get("/retrieve/all", verifyToken, reviewController.getReviews);
 
+// Update a review
+router.put("/update/:id", verifyToken, reviewController.updateReview);
+
 module.exports = router;

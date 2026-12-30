@@ -13,4 +13,14 @@ const createComment = async (
     );
 };
 
-module.exports = { createComment };
+// Retrieve comments and replies for a review
+const getComments = async (reviewId) => {
+    const result = await query(
+        "SELECT * FROM public.get_comments($1)",
+        [reviewId]
+    );
+
+    return result.rows;
+};
+
+module.exports = { createComment, getComments };

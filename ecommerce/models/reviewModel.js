@@ -8,4 +8,14 @@ const createReview = async (memberId, productId, rating, reviewText) => {
     );
 };
 
-module.exports = { createReview };
+// Retrieve all reviews belonging to the member
+const getReviews = async (memberId) => {
+    const result = await query(
+        "SELECT * FROM public.get_reviews($1)",
+        [memberId]
+    );
+
+    return result.rows;
+};
+
+module.exports = { createReview, getReviews };

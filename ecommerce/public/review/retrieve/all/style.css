@@ -1,0 +1,59 @@
+.reviews-container {
+    max-width: 900px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.review-card {
+    background: white;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.review-card h3 {
+    margin-bottom: 12px;
+}
+
+.review-rating {
+    color: #e6a817;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.review-text {
+    color: #444;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-edit, .btn-delete {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, #176b99, #247b80);
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Products – HydroMax Shop</title>
-  <link rel="stylesheet" href="/product/retrieve/style.css"/>
+  <link rel="stylesheet" href="/product/retrieve/style.css" />
 </head>
+
 <body>
 
   <!-- Navbar -->
@@ -35,7 +37,9 @@
 
     <!-- Search & Filter Bar -->
     <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="🔍  Search products..." class="search-input" oninput="filterProducts()"/>
+      <input type="text" id="searchInput" placeholder="🔍  Search products..." class="search-input"
+        oninput="filterProducts()" />
+
       <select id="categoryFilter" class="filter-select" onchange="filterProducts()">
         <option value="">All Categories</option>
         <option value="Classic Bottle">Classic Bottle</option>
@@ -52,6 +56,7 @@
         <option value="Tea Bottle">Tea Bottle</option>
         <option value="Eco Bottle">Eco Bottle</option>
       </select>
+
       <select id="sortFilter" class="filter-select" onchange="filterProducts()">
         <option value="default">Sort By: Default</option>
         <option value="price-asc">Price: Low to High</option>
@@ -70,7 +75,6 @@
 
     <!-- Product Grid -->
     <div class="product-grid" id="productGrid">
-      <!-- Skeleton loaders -->
       <div class="product-card skeleton"></div>
       <div class="product-card skeleton"></div>
       <div class="product-card skeleton"></div>
@@ -85,6 +89,22 @@
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
 
+  <!-- Customer Reviews Modal -->
+  <dialog id="reviewModal" class="review-modal" aria-labelledby="reviewModalTitle">
+
+    <div class="review-modal-header">
+      <h2 id="reviewModalTitle">Customer Reviews</h2>
+
+      <button type="button" class="btn-close-modal" aria-label="Close reviews" onclick="closeReviewModal()">
+        &times;
+      </button>
+    </div>
+
+    <div id="reviewModalContent"></div>
+
+  </dialog>
+
   <script src="/product/retrieve/script.js"></script>
 </body>
+
 </html>

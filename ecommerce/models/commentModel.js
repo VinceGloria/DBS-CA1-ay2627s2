@@ -13,10 +13,14 @@ const createComment = async (
     );
 };
 
-// Retrieve comments and replies for a review
+// Retrieve comments and replies with member usernames
 const getComments = async (reviewId) => {
     const result = await query(
-        "SELECT * FROM public.get_comments($1)",
+        `SELECT c.*, m.username AS "memberUsername"
+         FROM public.get_comments($1) c
+         JOIN public.member m
+         ON c.member_id = m.id
+         ORDER BY c.created_at ASC, c.id ASC`,
         [reviewId]
     );
 

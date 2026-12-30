@@ -23,4 +23,12 @@ const getComments = async (reviewId) => {
     return result.rows;
 };
 
-module.exports = { createComment, getComments };
+// Delete a comment
+const deleteComment = async (commentId, memberId) => {
+    await query(
+        "CALL public.delete_comment($1, $2)",
+        [commentId, memberId]
+    );
+};
+
+module.exports = { createComment, getComments, deleteComment };

@@ -64,4 +64,34 @@ const getComments = async (req, res) => {
     }
 };
 
-module.exports = { createComment, getComments };
+// Delete a comment
+const deleteComment = async (req, res) => {
+    try {
+        const memberId = req.user.id;
+        const { commentId } = req.params;
+
+        await commentModel.deleteComment(commentId, memberId);
+
+        res.status(200).json({
+            success: true,
+            message: "Comment deleted successfully."
+        });
+
+    } catch (err) {
+        console.error(err);
+
+        if (err.code === "P0001") {
+            return res.status(400).json({
+                success: false,
+                message: err.message
+            });
+        }
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete comment."
+        });
+    }
+};
+
+module.exports = { createComment, getComments, deleteComment };

@@ -9,4 +9,7 @@ router.post("/create", verifyToken, commentController.createComment);
 // Retrieve comments and replies for a review
 router.get("/retrieve/:reviewId", verifyToken, commentController.getComments);
 
+// Delete a comment
+router.delete("/delete/:commentId", verifyToken, commentController.deleteComment);
+
 module.exports = router;

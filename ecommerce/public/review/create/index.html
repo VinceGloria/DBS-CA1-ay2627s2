@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Write a Review – HydroMax Shop</title>
+
+    <link rel="stylesheet" href="/product/retrieve/style.css" />
+
+    <style>
+        .review-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-container label {
+            display: block;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .review-container select,
+        .review-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font: inherit;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #1a6b9c, #267878);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #1a6b9c;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">💧</span>
+            <span>HydroMax Shop</span>
+        </div>
+
+        <div class="nav-links">
+            <span class="nav-welcome">
+                Welcome, <strong id="navUsername">User</strong>
+            </span>
+
+            <a href="/product/retrieve" class="nav-link">All Products</a>
+            <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+            <a href="/review/create" class="nav-link">Write a Review</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-inner">
+            <h1>Write a Review</h1>
+            <p>Share your experience with our products</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="review-container">
+
+            <form id="reviewForm">
+
+                <label for="productId">Select Product</label>
+                <select id="productId" required>
+                    <option value="">Select a product</option>
+                </select>
+
+                <label for="rating">Rating</label>
+                <select id="rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+
+                <label for="reviewText">Your Review</label>
+                <textarea id="reviewText" rows="5" placeholder="Write your review here..." required></textarea>
+
+                <button type="submit" class="btn-submit">
+                    Submit Review
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <a href="/product/retrieve" class="back-link">
+                ← Back to Products
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+    </footer>
+
+    <script src="/review/create/script.js"></script>
+
+</body>
+
+</html>

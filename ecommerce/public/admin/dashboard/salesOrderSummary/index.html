@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard – HydroMax Shop</title>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
   <!-- Navbar -->
@@ -15,12 +17,13 @@
       <span>HydroMax Shop</span>
     </div>
     <div class="nav-links">
-      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
+      <span class="nav-welcome">
+        Admin: <strong id="navUsername">Admin</strong>
+      </span>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </div>
   </nav>
 
-  <!-- Page Layout -->
   <div class="dashboard-layout">
 
     <!-- Sidebar -->
@@ -29,6 +32,7 @@
         <span class="sidebar-icon">🏠</span>
         <span>Dashboard Menu</span>
       </div>
+
       <ul class="sidebar-menu">
         <li class="sidebar-item active">
           <span class="sidebar-item-icon">📊</span>
@@ -49,59 +53,70 @@
       </ul>
     </aside>
 
-    <!-- Main Dashboard Content -->
     <main class="dashboard-main">
 
       <!-- Page Title -->
       <div class="page-title-bar">
         <div>
           <h1 class="page-title">Sales Order Summary</h1>
-          <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
+          <p class="page-subtitle">
+            Filter, sort and analyse completed product sales
+          </p>
         </div>
         <div class="title-actions">
-          <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn-export" onclick="exportCSV()">
+            ⬇ Export CSV
+          </button>
         </div>
       </div>
 
       <!-- Summary Stat Cards -->
       <div class="stat-cards">
+
         <div class="stat-card">
-          <div class="stat-icon" style="background:#e8f4fd;">📋</div>
+          <div class="stat-icon" style="background:#e8f4fd;">📦</div>
           <div class="stat-info">
-            <div class="stat-value" id="statTotalOrders">–</div>
-            <div class="stat-label">Total Orders</div>
+            <div class="stat-value" id="statTotalProducts">–</div>
+            <div class="stat-label">Products Sold</div>
           </div>
         </div>
+
         <div class="stat-card">
-          <div class="stat-icon" style="background:#d4edda;">💰</div>
+          <div class="stat-icon" style="background:#d4edda;">🛒</div>
           <div class="stat-info">
-            <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="statTotalQuantity">–</div>
+            <div class="stat-label">Total Units Sold</div>
           </div>
         </div>
+
         <div class="stat-card">
-          <div class="stat-icon" style="background:#fff3cd;">👤</div>
+          <div class="stat-icon" style="background:#fff3cd;">🏆</div>
           <div class="stat-info">
-            <div class="stat-value" id="statTotalCustomers">–</div>
-            <div class="stat-label">Customers</div>
+            <div class="stat-value" id="statTopProduct">–</div>
+            <div class="stat-label">Top-Selling Product</div>
           </div>
         </div>
+
         <div class="stat-card">
           <div class="stat-icon" style="background:#f8d7da;">📈</div>
           <div class="stat-info">
-            <div class="stat-value" id="statAvgOrder">–</div>
-            <div class="stat-label">Avg Order Value</div>
+            <div class="stat-value" id="statHighestQuantity">–</div>
+            <div class="stat-label">Highest Sales Quantity</div>
           </div>
         </div>
+
       </div>
 
       <!-- Filter Panel -->
       <div class="filter-panel">
+
         <div class="filter-panel-header">
           <h2 class="filter-panel-title">
             <span>🔍</span> Filter &amp; Sort
           </h2>
-          <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+          <button class="btn-reset" onclick="resetFilters()">
+            ↺ Reset Filters
+          </button>
         </div>
 
         <div class="filter-grid">
@@ -109,21 +124,13 @@
           <!-- Start Date -->
           <div class="filter-group">
             <label class="filter-label">Start Date</label>
-            <input
-              type="date"
-              id="startDate"
-              class="filter-input"
-            />
+            <input type="date" id="startDate" class="filter-input" />
           </div>
 
           <!-- End Date -->
           <div class="filter-group">
             <label class="filter-label">End Date</label>
-            <input
-              type="date"
-              id="endDate"
-              class="filter-input"
-            />
+            <input type="date" id="endDate" class="filter-input" />
           </div>
 
           <!-- Product Category -->
@@ -151,14 +158,12 @@
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
+              <option value="quantity">Highest Quantity Sold</option>
+              <option value="orders">Highest Number of Orders</option>
             </select>
           </div>
 
-          <!-- Gender (bonus filter) -->
+          <!-- Gender -->
           <div class="filter-group">
             <label class="filter-label">Gender</label>
             <select id="genderFilter" class="filter-input">
@@ -168,25 +173,14 @@
             </select>
           </div>
 
-          <!-- Status Filter -->
-          <div class="filter-group">
-            <label class="filter-label">Order Status</label>
-            <select id="statusFilter" class="filter-input">
-              <option value="">All Statuses</option>
-              <option value="COMPLETED">Completed</option>
-              <option value="PACKING">Packing</option>
-              <option value="CANCELLED">Cancelled</option>
-            </select>
-          </div>
-
         </div>
 
-        <!-- Search Button -->
         <div class="filter-actions">
           <button class="btn-search" onclick="loadSummary()">
             🔍 Search
           </button>
         </div>
+
       </div>
 
       <!-- Message -->
@@ -194,39 +188,44 @@
 
       <!-- Results Table -->
       <div class="table-panel">
+
         <div class="table-panel-header">
           <h2 class="table-panel-title">📋 Results</h2>
-          <span class="table-count" id="resultCount">No data loaded</span>
+          <span class="table-count" id="resultCount">
+            No data loaded
+          </span>
         </div>
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
+
             <thead>
               <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
+                <th>Product ID</th>
                 <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
+                <th>Product Category</th>
+                <th>Total Orders</th>
+                <th>Total Quantity Sold</th>
               </tr>
             </thead>
+
             <tbody id="summaryTableBody">
               <tr>
-                <td colspan="10" class="table-placeholder">
+                <td colspan="5" class="table-placeholder">
                   <div class="placeholder-content">
                     <div class="placeholder-icon">📊</div>
-                    <p>Use the filters above and click <strong>Search</strong> to load data.</p>
+                    <p>
+                      Use the filters above and click
+                      <strong>Search</strong> to load data.
+                    </p>
                   </div>
                 </td>
               </tr>
             </tbody>
+
           </table>
         </div>
+
       </div>
 
     </main>
@@ -238,4 +237,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

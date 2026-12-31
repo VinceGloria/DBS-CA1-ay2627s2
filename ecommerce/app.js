@@ -5,7 +5,8 @@ const path = require("path");
 const authRoutes = require("./routes/auth");
 const productRoutes = require("./routes/products");
 const reviewRoutes = require("./routes/reviews");
-const commentRoutes = require("./routes/comments"); // NEW
+const commentRoutes = require("./routes/comments");
+const saleOrderRoutes = require("./routes/saleOrders"); // NEW
 
 const app = express();
 
@@ -17,7 +18,8 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/review", reviewRoutes);
-app.use("/api/comment", commentRoutes); // NEW
+app.use("/api/comment", commentRoutes);
+app.use("/api/saleOrder", saleOrderRoutes); // NEW
 
 // Serve HTML pages
 app.get("/", (req, res) => {
